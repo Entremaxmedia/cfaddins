@@ -72,7 +72,7 @@ snippets. Use it in a funnel's Tracking Code:
 
 ## 🎁 Bonus row (free bonus on an order form)
 
-**Current:** `bonus-row-v1.1.0.js` (2026-11-28). Most bonuses now need no install at all: the Team Hub's
+**Current:** `bonus-row-v1.2.0.js` (2026-12-03). Most bonuses now need no install at all: the Team Hub's
 **/bonuses** page builds a bonus's look and places it on funnels (or a banner picks it), and the brand's banner script
 already in each funnel's head code writes the settings and loads this file. Hand pastes below still work. Shows a free **bonus** (e.g. "FREE $50 Mystery Gift + $25 Gift Card
 in every order") on a CF Classic order form: an extra pre-selected, locked line under the product rows with its bonus
@@ -87,7 +87,7 @@ bonus has a ready snippet in acelib, `Bonuses/<slug>/Paste/<slug>_Bonus_v<N>_CDN
 ```html
 <!-- <slug>_Bonus_v<N>_CDN.html -->
 <div data-emx-sale-gift data-bonus="<slug>" data-brand="1sthour" data-items='[…]' … style="display:none"></div>
-<script src="https://cdn.jsdelivr.net/gh/entremaxmedia/cfaddins@main/cdn/bonus-row-v1.1.0.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/entremaxmedia/cfaddins@main/cdn/bonus-row-v1.2.0.js" defer></script>
 ```
 
 The page must also load the sales banner (funnel head code) with the same `data-brand`; each bonus has one ready snippet per brand (`…_CDN_<brand>.html`). Settings, the bonus library,
@@ -96,7 +96,8 @@ truth: acelib `Bonuses/_engine/emx-bonus-row.js` (each file = an engine version 
 
 | Version | Date | What changed |
 |---|---|---|
-| v1.1.0 | 2026-11-28 | Engine e12: theme colors, fonts, `data-layout` (card / compact / coupon) and `data-count-url` (a bonus's own goal, `data-gate="hub"`), for the Team Hub's saved bonuses. Every default is the e11 look (an older settings div renders identically). Use this one. |
+| v1.2.0 | 2026-12-03 | Engine e13: `data-summary-qty="on"` adds " X <qty>" to the order-summary line, the leading number of the selected core product's name ("FREE Gift Set (…) X 3" with 3 kits picked), and follows the selection. Off by default (an e12 settings div renders identically). Use this one. |
+| v1.1.0 | 2026-11-28 | Engine e12: theme colors, fonts, `data-layout` (card / compact / coupon) and `data-count-url` (a bonus's own goal, `data-gate="hub"`), for the Team Hub's saved bonuses. Every default is the e11 look (an older settings div renders identically). |
 | v1.0.5 | 2026-11-27 | Engine e11: `data-row="off"` / `data-summary="off"` panel switches; the Team Hub banner's bonus loads it. |
 | v1.0.4 | 2026-11-27 | Engine e10: on forms without the order-form enhancer the row sits under the product rows (not CF's order summary) and a FREE line goes into CF's native summary. |
 | v1.0.3 | 2026-11-27 | Engine e9: in a very narrow form column (< 240px box) the value pill and the items label wrap instead of spilling out. |
