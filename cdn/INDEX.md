@@ -72,7 +72,7 @@ snippets. Use it in a funnel's Tracking Code:
 
 ## 🎁 Bonus row (free bonus on an order form)
 
-**Current:** `bonus-row-v1.2.0.js` (2026-12-03). Most bonuses now need no install at all: the Team Hub's
+**Current:** `bonus-row-v1.3.0.js` (2026-12-04). Most bonuses now need no install at all: the Team Hub's
 **/bonuses** page builds a bonus's look and places it on funnels (or a banner picks it), and the brand's banner script
 already in each funnel's head code writes the settings and loads this file. Hand pastes below still work. Shows a free **bonus** (e.g. "FREE $50 Mystery Gift + $25 Gift Card
 in every order") on a CF Classic order form: an extra pre-selected, locked line under the product rows with its bonus
@@ -96,7 +96,7 @@ truth: acelib `Bonuses/_engine/emx-bonus-row.js` (each file = an engine version 
 
 | Version | Date | What changed |
 |---|---|---|
-| v1.2.0 | 2026-12-03 | Engine e13: `data-summary-qty="on"` adds " X <qty>" to the order-summary line, the leading number of the selected core product's name ("FREE Gift Set (…) X 3" with 3 kits picked), and follows the selection. Off by default (an e12 settings div renders identically). Use this one. |
+| v1.2.0 | 2026-12-03 | Engine e13: `data-summary-qty="on"` adds " X <qty>" to the order-summary line, the leading number of the selected core product's name ("FREE Gift Set (…) X 3" with 3 kits picked), and follows the selection. Off by default (an e12 settings div renders identically). |
 | v1.1.0 | 2026-11-28 | Engine e12: theme colors, fonts, `data-layout` (card / compact / coupon) and `data-count-url` (a bonus's own goal, `data-gate="hub"`), for the Team Hub's saved bonuses. Every default is the e11 look (an older settings div renders identically). |
 | v1.0.5 | 2026-11-27 | Engine e11: `data-row="off"` / `data-summary="off"` panel switches; the Team Hub banner's bonus loads it. |
 | v1.0.4 | 2026-11-27 | Engine e10: on forms without the order-form enhancer the row sits under the product rows (not CF's order summary) and a FREE line goes into CF's native summary. |
