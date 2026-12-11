@@ -70,6 +70,30 @@ snippets. Use it in a funnel's Tracking Code:
 
 ---
 
+## 📞 Phone validator
+
+**Current:** `Phone-Validation-v1.1.0.js` (2026-12-11). Block 0 of every order-form Footer Code. Blocks a bad or fake
+US phone number and saves a good one as `+1XXXXXXXXXX`. Works on the 2-Step form (`.elS1Phone` / `.elButtonStep1`,
+phone required) and, from v1.1.0, on 1-Step forms (`input[name="phone"]` / `a[href="#submit-form"]`; an optional
+phone may stay empty, anything typed must be valid). A page with no order form is left alone.
+
+The footers load the **unversioned** `Phone-Validation.js`, which is kept identical to the current versioned file, so
+a new version reaches every funnel without re-pasting:
+
+```html
+<!-- Load Phone-Validation.js -->
+<script src="https://cdn.jsdelivr.net/gh/entremaxmedia/cfaddins@main/cdn/Phone-Validation.js"></script>
+```
+
+Source and tests: acelib `Snippets/Phone-Validation/` (`REVISIONS.md`, `Tests/`).
+
+| Version | Date | What changed |
+|---|---|---|
+| v1.1.0 | 2026-12-11 | 1-Step form support (capture-phase check ahead of CF's submit handler; optional phone may stay empty). 2-Step checks unchanged; the block also calls `stopImmediatePropagation`. Runs once per page, safe after DOMContentLoaded. `Phone-Validation.js` updated to the same code. |
+| v1.0 | 2026-02-03 | `Phone-Validation.js`: 2-Step form only. |
+
+---
+
 ## 🎁 Bonus row (free bonus on an order form)
 
 **Current:** `bonus-row-v1.4.0.js` (2026-12-04). Most bonuses now need no install at all: the Team Hub's
