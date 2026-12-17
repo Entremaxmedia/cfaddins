@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updated": "2026-12-15",
+  "updated": "2026-12-17",
   "note": "Pack Your Box 3.0 stock statuses — one per product, keyed by CF product name (cfName), shared by every version and funnel. Statuses: in-stock | low-stock | sold-out | discontinued. Live pages read this file from the CDN on load and it can only change a status. Edit in the Catalog Workbench (Manage stock), then publish with Scripts/publish_pyb_v1.mjs.",
   "products": {
     "Solar Charger": "in-stock",
@@ -27,7 +27,7 @@
     "Tacright Compact SOS Kit": "in-stock",
     "Tac-12 Multi Tool": "in-stock",
     "Tac-Duffel Bag": "in-stock",
-    "Range Finder": "in-stock",
+    "Range Finder": "sold-out",
     "Emergency Radio": "sold-out",
     "10000 Meter Binoculars": "in-stock",
     "Spy Bug Detector": "sold-out",
@@ -43,8 +43,8 @@
     "8 Piece Trump Gold Set": "in-stock",
     "Department of Defense Coin": "in-stock",
     "Military Veteran Coin": "in-stock",
-    "Trump Assassination Coin": "in-stock",
-    "Trump Presidential Blanket": "in-stock",
+    "Trump Assassination Coin": "sold-out",
+    "Trump Presidential Blanket": "sold-out",
     "Trump $100 Bullion Bar": "in-stock",
     "Jesus Gold Bar": "in-stock",
     "$100 Gold Ben Franklin Bar": "in-stock",
@@ -54,7 +54,7 @@
     "Trump Bobblehead": "in-stock",
     "Last Supper Gold Bar": "in-stock",
     "Patriot Gold Display Case": "in-stock",
-    "Trump Keychain Hat": "in-stock",
+    "Trump Keychain Hat": "sold-out",
     "Trump 2nd Term Coin": "in-stock",
     "Trump Gold/Red Bar": "in-stock",
     "Trump Save America Flag": "in-stock",
@@ -67,14 +67,14 @@
     "1st Hour Splint": "in-stock",
     "1st Hour Medical Tape (3-Pack)": "in-stock",
     "1st Hour Gold Survival Space Blanket (2-Pack)": "in-stock",
-    "1st Hour Rapid Bleed Kit": "in-stock",
+    "1st Hour Rapid Bleed Kit": "sold-out",
     "1st Hour Chest Seal": "in-stock",
     "1st Hour Sterile Gauze Pad (5-Pack)": "in-stock",
     "1st Hour Alcohol Pads (25-Pack)": "in-stock",
     "1st Hour CPR Car Kit": "in-stock",
-    "1st Hour Wound Closure Kit": "in-stock",
+    "1st Hour Wound Closure Kit": "sold-out",
     "1st Hour Tourniquet Kit": "in-stock",
-    "1st Hour Trauma Pack": "in-stock",
-    "1st Hour Trauma Shears": "in-stock"
+    "1st Hour Trauma Pack": "sold-out",
+    "1st Hour Trauma Shears": "sold-out"
   }
 }
