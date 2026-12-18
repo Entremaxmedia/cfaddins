@@ -96,7 +96,7 @@ Source and tests: acelib `Snippets/Phone-Validation/` (`REVISIONS.md`, `Tests/`)
 
 ## 🍪 Cookie clean-up
 
-**Current:** `cookie-cleanup-v1.1.0.js` (2026-12-18). Keeps ClickFunnels' per-page cookies and Everflow's click lists from piling up past the
+**Current:** `cookie-cleanup-v1.2.0.js` (2026-12-18). Keeps ClickFunnels' per-page cookies and Everflow's click lists from piling up past the
 server's ~8 KB cookie limit. Past that limit, CF's nginx answers "400 Request Header Or Cookie Too Large": form
 submissions and upsell declines fail and the Stripe order button spins forever. CF leaves 3 cookies per page viewed for
 a year, and many funnels share a few domains, so repeat visitors build them up.
@@ -107,8 +107,14 @@ this funnel's counters. Since v1.1.0 it also shortens Everflow's click lists (`e
 `ef_tid_i_*`: one 32-character transaction id per click, up to 1,650 characters each, kept 30 days) to the first id plus
 the last 9. Those are the ids Everflow's SDK sends with a conversion, and the SDK still reads the same latest id, so
 attribution doesn't change. It never touches `cf_split`, `cf:visitor_id`, `cf:aff*`, Stripe or analytics cookies.
-About 2.5 KB of code. It can't rescue a browser that is already over the limit, because that browser's page never
-loads; it keeps browsers from getting there.
+It can't rescue a browser that is already over the limit, because that browser's page never loads; it keeps browsers
+from getting there.
+
+Since v1.2.0 it reports to the Team Hub (`/t/cookie`; report at **/funnels/cookies**): 1 in 100 page loads sends its
+cookie size, a clean-up sends its before and after sizes and counts (at most once per visitor per site per day), and an
+order-form request that comes back with the cookie 400 is reported once per page. Counts and sizes only: no cookie names
+or values, no query string. Add `data-report="off"` to the script tag to stop reporting on a page. About 4.8 KB of code
+(7.2 KB with comments).
 
 Add one line at the top of each funnel's **Head Tracking Code**. Not `async`, so it runs before a form can be
 submitted. It loads the **unversioned** `cookie-cleanup.js`, which is kept identical to the current versioned file:
@@ -117,12 +123,13 @@ submitted. It loads the **unversioned** `cookie-cleanup.js`, which is kept ident
 <!-- Cookie clean-up --><script src="https://cdn.jsdelivr.net/gh/entremaxmedia/cfaddins@main/cdn/cookie-cleanup.js"></script>
 ```
 
-To check a live page, read `window.__emxCookieCleanup` (version, before and after size, what was removed and trimmed); add
+To check a live page, read `window.__emxCookieCleanup` (version, before and after size, what was removed and trimmed, what it reported); add
 `?emxcookies=1` to the URL to log it. Source and tests: acelib `Snippets/Cookie-Cleanup/` (`README.md`,
 `REVISIONS.md`, `Tests/`).
 
 | Version | Date | What changed |
 |---|---|---|
+| v1.2.0 | 2026-12-18 | Reports to the Team Hub (needs team-hub PR #209 for the report page): 1% size samples, clean-ups (once per visitor per site per day), and the cookie 400 on order-form requests (XHR and fetch, same site only; the page still gets its response). `data-report="off"` stops reporting. Tests 50/50, including a read-only live run (6,441 -> 1,848 chars; reports captured, not sent). `cookie-cleanup.js` updated to the same code (no funnel loaded it yet). |
 | v1.1.0 | 2026-12-18 | Also shortens Everflow's click lists to the first id plus the last 9 (the ids its SDK sends with a conversion; checked by reading them back through the real SDK). Five long lists alone came to 9,185 chars, over the limit; trimmed to 2,585. Tests 34/34, including a read-only live run with Everflow blocked (6,644 -> 2,051 chars, `cf_split` kept). `cookie-cleanup.js` updated to the same code (no funnel loaded it yet). |
 | v1.0.0 | 2026-12-18 | First version. Tests 20/20, including a read-only run on a live 1st Hour page (4,720 -> 1,367 chars, `cf_split` kept). `cookie-cleanup.js` is the same code. |
 
