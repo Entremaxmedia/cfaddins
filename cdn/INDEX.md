@@ -137,22 +137,30 @@ To check a live page, read `window.__emxCookieCleanup` (version, before and afte
 
 ## 🛡️ Page guard (right-click / inspect deterrent)
 
-**Current:** `page-guard-v1.0.0.js` (2026-12-21). **Not on any page yet**: rollout waits on a one-funnel test and Alec's review
-(ClickUp 1k5yupgy2vf). Blocks right-click (form fields still allowed, so customers can paste) and the F12 /
+**Current:** `page-guard-v1.1.0.js` (2026-12-22). Blocks right-click (form fields still allowed, so customers can paste) and the F12 /
 Ctrl+Shift+I/J/C/K / Ctrl+U / Ctrl+S shortcuts (plus Mac Cmd+Opt) for outside visitors. A deterrent only: it can't stop
 DevTools opened from the browser menu, JS turned off, or curl. Never runs in iframes (CF editor, Team Hub Compare), on
 `*.clickfunnels.com`, or under automation. Staff unlock per browser and domain with `?emxstaff=<team key>`
 (`?emxstaff=off` re-locks); the key is in acelib `Snippets/Page-Guard/README.md`.
 
+**v1.1.0 adds the clone report:** on a domain that isn't ours (a saved, re-hosted copy of a funnel) it sends the Team Hub one
+report per visit (address without query string, title, funnel id; nothing about the visitor) to
+`optimize.entremaxhq.com/t/clone`. Listed on the hub's Cloned pages (`/funnels/clones`); a new domain is emailed. Report
+only: the copy's visitors see nothing different. Add new brand domains to its `OWN` list in the next version.
+
 ```html
-<script src="https://cdn.jsdelivr.net/gh/entremaxmedia/cfaddins@main/cdn/page-guard-v1.0.0.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/entremaxmedia/cfaddins@main/cdn/page-guard-v1.1.0.js"></script>
 ```
 
-Source and tests: acelib `Snippets/Page-Guard/` (`REVISIONS.md`, `Tests/`, 16/16 pass).
+`page-guard-v1.0.0.js` (2026-12-21, blocking only) stays live: on Launch Test (13566984). Rollout to all funnels waits on
+an order-form test and Alec's review (ClickUp 1k5yupgy2vf).
+
+Source and tests: acelib `Snippets/Page-Guard/` (`REVISIONS.md`, `Tests/`, 25/25 pass).
 
 | Version | Date | Change |
 |---|---|---|
 | v1.0.0 | 2026-12-21 | First version. |
+| v1.1.0 | 2026-12-22 | Clone report to the Team Hub (report only). Blocking unchanged. |
 
 ---
 
