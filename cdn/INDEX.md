@@ -137,23 +137,28 @@ To check a live page, read `window.__emxCookieCleanup` (version, before and afte
 
 ## 🛡️ Page guard (right-click / inspect deterrent)
 
-**Current:** `page-guard-v1.1.0.js` (2026-12-22). Blocks right-click (form fields still allowed, so customers can paste) and the F12 /
-Ctrl+Shift+I/J/C/K / Ctrl+U / Ctrl+S shortcuts (plus Mac Cmd+Opt) for outside visitors. A deterrent only: it can't stop
-DevTools opened from the browser menu, JS turned off, or curl. Never runs in iframes (CF editor, Team Hub Compare), on
-`*.clickfunnels.com`, or under automation. Staff unlock per browser and domain with `?emxstaff=<team key>`
-(`?emxstaff=off` re-locks); the key is in acelib `Snippets/Page-Guard/README.md`.
+**Current:** `page-guard-v1.1.0.js` (2026-12-22). **On every funnel with sales** (277 funnels, in each funnel's Head
+Tracking Code beside the cookie clean-up; rolled out by Locke's team, done 2026-12-23, ClickUp 1k5yupgyd9x). Blocks
+right-click (form fields still allowed, so customers can paste) and the F12 / Ctrl+Shift+I/J/C/K / Ctrl+U / Ctrl+S
+shortcuts (plus Mac Cmd+Opt) for outside visitors. A deterrent only: it can't stop DevTools opened from the browser menu,
+JS turned off, or curl. Never runs in iframes (CF editor, Team Hub Compare), on `*.clickfunnels.com`, or under
+automation. Staff unlock per browser and domain with `?emxstaff=<team key>` (`?emxstaff=off` re-locks); the key is in
+acelib `Snippets/Page-Guard/README.md`. Pages can read `window.__emxPageGuard` (`{version, active, reason}`).
 
 **v1.1.0 adds the clone report:** on a domain that isn't ours (a saved, re-hosted copy of a funnel) it sends the Team Hub one
 report per visit (address without query string, title, funnel id; nothing about the visitor) to
-`optimize.entremaxhq.com/t/clone`. Listed on the hub's Cloned pages (`/funnels/clones`); a new domain is emailed. Report
-only: the copy's visitors see nothing different. Add new brand domains to its `OWN` list in the next version.
+`optimize.entremaxhq.com/t/clone`. Listed on the hub's Cloned pages (`/funnels/clones`). The hub drops every domain in
+the nightly ClickFunnels scan and its own `OWN_DOMAINS` list, so a new funnel domain needs no new script version. Report
+only: the copy's visitors see nothing different. New-domain emails are off for now (no `CLONE_ALERT_EMAILS`; Keith
+2026-12-23: keep monitoring the list).
 
 ```html
 <script src="https://cdn.jsdelivr.net/gh/entremaxmedia/cfaddins@main/cdn/page-guard-v1.1.0.js"></script>
 ```
 
-`page-guard-v1.0.0.js` (2026-12-21, blocking only) stays live: on Launch Test (13566984). Rollout to all funnels waits on
-an order-form test and Alec's review (ClickUp 1k5yupgy2vf).
+`page-guard-v1.0.0.js` (2026-12-21, blocking only) stays live on the CDN for anything still pointed at it; no funnel is
+known to use it (Launch Test 13566984 moved to v1.1.0 on 2026-12-22). An older inline DMCA right-click alert on some Ape
+Survival pages was replaced with `DMCA-Notice_v1.html` (acelib `Snippets/Page-Guard/`), which defers to the guard.
 
 Source and tests: acelib `Snippets/Page-Guard/` (`REVISIONS.md`, `Tests/`, 25/25 pass).
 
