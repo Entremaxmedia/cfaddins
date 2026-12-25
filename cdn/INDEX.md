@@ -169,6 +169,33 @@ Source and tests: acelib `Snippets/Page-Guard/` (`REVISIONS.md`, `Tests/`, 25/25
 
 ---
 
+## ♿ Accessibility fixes (A11y Fixes)
+
+**Current:** `a11y-fixes-v1.0.0.js` (2026-12-24). **Not on any funnel yet.** Goes in each funnel's Head Tracking Code,
+below the tracking, banner, cookie clean-up and page guard blocks, and runs on every step. Fixes the shared
+accessibility problems from the 2026-12-24 top-10 audit (WCAG 2.2 AA): text contrast on a short list of template colours
+(only where text fails and only to a colour that passes; buttons never recoloured), underlines links inside text, names
+CF's country dropdown, the bump selector dropdown and CF's native bump checkbox, adds alt text to the shared images
+(card logos, money-back banner, guarantee seal, next-day shipping, play button), titles video iframes, names Pack Your
+Box buttons, and takes the 0 px POWR countdown out of the Tab order. Never changes layout, input borders (CF
+validation) or anything in an iframe; doesn't run on `*.clickfunnels.com`. Off on a page: `window.EMX_A11Y_OFF = true`
+before it loads. `window.__emxA11y.counts()` lists what it fixed.
+
+```html
+<!-- Accessibility fixes (A11y Fixes) -->
+<script src="https://cdn.jsdelivr.net/gh/entremaxmedia/cfaddins@main/cdn/a11y-fixes-v1.0.0.js"></script>
+```
+
+Tested on Veteran Mystery Box (13691291), 34 pages, desktop + mobile: pages with no axe failure 0 → 18; no rule worse;
+order form layout and input borders unchanged (44/44 checks). Source, tests and rollout plan: acelib
+`Snippets/A11y-Fixes/` (`README.md`, `REVISIONS.md`, `Tests/`).
+
+| Version | Date | Change |
+|---|---|---|
+| v1.0.0 | 2026-12-24 | First version. |
+
+---
+
 ## 🎁 Bonus row (free bonus on an order form)
 
 **Current:** `bonus-row-v1.4.0.js` (2026-12-04). Most bonuses now need no install at all: the Team Hub's
