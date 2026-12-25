@@ -171,7 +171,11 @@ Source and tests: acelib `Snippets/Page-Guard/` (`REVISIONS.md`, `Tests/`, 25/25
 
 ## ♿ Accessibility fixes (A11y Fixes)
 
-**Current:** `a11y-fixes-v1.1.0.js` (2026-12-24). v1.0.0 is live on Veteran Mystery Box (13691291) and stays on the CDN.
+**Paste the unversioned `a11y-fixes.js`** (Keith, 2026-12-25). It holds the same code as the current versioned file,
+**`a11y-fixes-v1.2.0.js`** (2026-12-25), so a new version reaches every funnel with no re-pasting. v1.1.0 and v1.0.0
+stay on the CDN. Veteran Mystery Box 13691291 runs `a11y-fixes-v1.2.0.js` (the one-funnel test). The bulk rollout to
+every funnel waits on Alec and the tech team.
+
 Goes in each funnel's Head Tracking Code,
 below the tracking, banner, cookie clean-up and page guard blocks, and runs on every step. Fixes the shared
 accessibility problems from the 2026-12-24 top-10 audit (WCAG 2.2 AA): text contrast on a short list of template colours
@@ -180,24 +184,33 @@ pass with white text (`#ff0000`→`#eb0000`, `#ff1500`→`#e91300`, `#e43b2c`→
 shows; any other button colour is left alone), underlines links inside text, names
 CF's country dropdown, the bump selector dropdown and CF's native bump checkbox, adds alt text to the shared images
 (card logos, money-back banner, guarantee seal, next-day shipping, play button), titles video iframes, names Pack Your
-Box buttons, and takes the 0 px POWR countdown out of the Tab order. Never changes layout, input borders (CF
-validation) or anything in an iframe; doesn't run on `*.clickfunnels.com`. Off on a page: `window.EMX_A11Y_OFF = true`
-before it loads. `window.__emxA11y.counts()` lists what it fixed.
+Box buttons, takes the 0 px POWR countdown out of the Tab order, names order-form fields that only have a placeholder,
+and reads CF's red-border errors out to screen readers ("Please check: Full Name, Email Address."). Never changes
+layout, input borders (CF validation) or anything in an iframe; doesn't run on `*.clickfunnels.com`. Off on a page:
+`window.EMX_A11Y_OFF = true` before it loads. `window.__emxA11y.version` gives the running version and
+`window.__emxA11y.counts()` lists what it fixed.
 
 ```html
 <!-- Accessibility fixes (A11y Fixes) -->
-<script src="https://cdn.jsdelivr.net/gh/entremaxmedia/cfaddins@main/cdn/a11y-fixes-v1.1.0.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/entremaxmedia/cfaddins@main/cdn/a11y-fixes.js"></script>
 ```
 
-Tested on Veteran Mystery Box (13691291), 34 pages, desktop + mobile: pages with no axe failure 0 → 18; no rule worse;
-order form layout and input borders unchanged (44/44 checks). v1.1.0 on the same funnel, against v1.0.0: 22 red
-buttons darkened on 11 pages, color-contrast 88 → 82, no script errors, layout and borders unchanged. Source, tests and rollout plan: acelib
+**Releasing a new version:** add `a11y-fixes-vX.Y.Z.js` and put the same code in `a11y-fixes.js` (only the header's
+FILE/PATH/CDN lines differ) in one PR. After the merge, purge
+`https://purge.jsdelivr.net/gh/entremaxmedia/cfaddins@main/cdn/a11y-fixes.js` and check the jsdelivr copy matches.
+jsdelivr keeps a file 12 hours (the purge clears that); visitors' browsers keep it up to 7 days, so a returning visitor
+can run the previous version for a few days. Keep every change additive and safe next to the version before it. A fix
+that must reach everyone at once needs the versioned file name pasted into those funnels.
+
+Tested on Veteran Mystery Box (13691291), 34 pages, desktop + mobile. Source, tests and rollout plan: acelib
 `Snippets/A11y-Fixes/` (`README.md`, `REVISIONS.md`, `Tests/`).
 
 | Version | Date | Change |
 |---|---|---|
 | v1.0.0 | 2026-12-24 | First version. |
 | v1.1.0 | 2026-12-24 | Order buttons on the three button reds darkened just enough to pass 4.5:1 with white text. |
+| v1.2.0 | 2026-12-25 | Placeholder-only order-form fields get a name; CF's red-border errors are read out to screen readers. |
+| unversioned | 2026-12-25 | `a11y-fixes.js` added, same code as v1.2.0. |
 
 ---
 
