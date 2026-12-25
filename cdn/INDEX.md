@@ -171,10 +171,13 @@ Source and tests: acelib `Snippets/Page-Guard/` (`REVISIONS.md`, `Tests/`, 25/25
 
 ## ♿ Accessibility fixes (A11y Fixes)
 
-**Current:** `a11y-fixes-v1.0.0.js` (2026-12-24). **Not on any funnel yet.** Goes in each funnel's Head Tracking Code,
+**Current:** `a11y-fixes-v1.1.0.js` (2026-12-24). v1.0.0 is live on Veteran Mystery Box (13691291) and stays on the CDN.
+Goes in each funnel's Head Tracking Code,
 below the tracking, banner, cookie clean-up and page guard blocks, and runs on every step. Fixes the shared
 accessibility problems from the 2026-12-24 top-10 audit (WCAG 2.2 AA): text contrast on a short list of template colours
-(only where text fails and only to a colour that passes; buttons never recoloured), underlines links inside text, names
+(only where text fails and only to a colour that passes), darkens order buttons on our three button reds just enough to
+pass with white text (`#ff0000`→`#eb0000`, `#ff1500`→`#e91300`, `#e43b2c`→`#d9382a`; the page's hover colour still
+shows; any other button colour is left alone), underlines links inside text, names
 CF's country dropdown, the bump selector dropdown and CF's native bump checkbox, adds alt text to the shared images
 (card logos, money-back banner, guarantee seal, next-day shipping, play button), titles video iframes, names Pack Your
 Box buttons, and takes the 0 px POWR countdown out of the Tab order. Never changes layout, input borders (CF
@@ -183,16 +186,18 @@ before it loads. `window.__emxA11y.counts()` lists what it fixed.
 
 ```html
 <!-- Accessibility fixes (A11y Fixes) -->
-<script src="https://cdn.jsdelivr.net/gh/entremaxmedia/cfaddins@main/cdn/a11y-fixes-v1.0.0.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/entremaxmedia/cfaddins@main/cdn/a11y-fixes-v1.1.0.js"></script>
 ```
 
 Tested on Veteran Mystery Box (13691291), 34 pages, desktop + mobile: pages with no axe failure 0 → 18; no rule worse;
-order form layout and input borders unchanged (44/44 checks). Source, tests and rollout plan: acelib
+order form layout and input borders unchanged (44/44 checks). v1.1.0 on the same funnel, against v1.0.0: 22 red
+buttons darkened on 11 pages, color-contrast 88 → 82, no script errors, layout and borders unchanged. Source, tests and rollout plan: acelib
 `Snippets/A11y-Fixes/` (`README.md`, `REVISIONS.md`, `Tests/`).
 
 | Version | Date | Change |
 |---|---|---|
 | v1.0.0 | 2026-12-24 | First version. |
+| v1.1.0 | 2026-12-24 | Order buttons on the three button reds darkened just enough to pass 4.5:1 with white text. |
 
 ---
 
