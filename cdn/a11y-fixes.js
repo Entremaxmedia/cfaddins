@@ -1,5 +1,5 @@
 /* ============================================================================
-   FILE: a11y-fixes.js (same code as a11y-fixes-v1.2.0.js)
+   FILE: a11y-fixes.js (same code as a11y-fixes-v1.3.0.js)
    PATH: Snippets/CDN/cfaddins/cdn/a11y-fixes.js (source: Snippets/A11y-Fixes/)
    CDN:  https://cdn.jsdelivr.net/gh/entremaxmedia/cfaddins@main/cdn/a11y-fixes.js
          Funnels load this unversioned file from their Head Tracking Code. It is kept
@@ -15,10 +15,17 @@
        grey captions, red-on-yellow / white-on-red banners, grey disclosure
        footers). A fix is applied only when the element fails 4.5:1 (3:1 for
        large text) AND the new colour passes.
-     - Order buttons: white text on our three button reds (#ff0000, #ff1500,
-       CF's #e43b2c) fails AA, so those button backgrounds get the same red a
-       touch darker (#eb0000, #e91300, #d9382a: 4.6:1). Only those exact reds
-       with white text; any other button colour is left alone.
+     - Buttons: white text on a short list of button colours (our three
+       reds, plus the orange-red, green and blue CTA colours found by the
+       2026-12-28 top-20 audit) fails AA, so those button backgrounds get the
+       same colour a touch darker, just enough to pass 4.5:1. Only those
+       exact colours with white text; any other button colour is left alone.
+       No background is darkened by more than 6 points of lightness (the
+       v1.1.0 "virtually imperceptible" standard); colours that would need
+       more are left for the editor.
+     - Light tinted sub-text inside a button ("only available through this
+       page", "70% DISCOUNT CODE HAS BEEN ACTIVATED") that fails on the
+       button colour becomes white, when white passes.
      - Links inside text (Privacy / Terms): underlined.
      - Form controls with no name: CF's shipping_country dropdown, the bump
        selector's quantity dropdown, CF's native bump checkbox.
@@ -27,6 +34,8 @@
      - Video iframes with no title; Pack Your Box add buttons with no name.
      - The POWR countdown widget when it is 0 px tall: taken out of the Tab
        order so keyboard focus doesn't land on something invisible.
+     - CF progress bars (role="progressbar") with no name: named from their
+       text ("75% Complete"), or "Progress".
      - Order-form text fields named only by their placeholder ("Full
        Name..."): given that text as their name, so it is still read once
        the field has a value. CF's required fields (class required1) are
@@ -38,10 +47,13 @@
        marked invalid too, but not read again (its own alert is read).
 
    What it never does: change layout (no margin, padding, width, display),
-   touch input borders (CF's green/red validation), recolour any other button, touch
-   the Team Hub smart banner, change anything inside an iframe, or run on
-   *.clickfunnels.com (the editor). Set window.EMX_A11Y_OFF = true before it
-   loads to turn it off on a page. Read window.__emxA11y for what it fixed.
+   touch input borders (CF's green/red validation), recolour any other
+   button, recolour a button whose animation changes its colour (the
+   animation would stop; a pulse is fine), touch the Team Hub smart banner,
+   change anything inside an iframe, or run on *.clickfunnels.com (the
+   editor). Set window.EMX_A11Y_OFF = true before it loads to turn it off
+   on a page. Read window.__emxA11y for what it fixed, and
+   window.__emxA11y.explain(element) for why it did or didn't fix one.
 
    Loads in <head>: waits for the page, then watches for CF re-rendering
    (2-step form steps, lazy sections) and fixes only what changed.
@@ -58,10 +70,21 @@
                        marked invalid and read out (Keith: "Yes" to building
                        v1.2 for these, after /audit-screen-reader found them
                        on the VMB order form).
+   v1.3.0  2026-12-28  The colour pairs that still failed on 3+ of the top-20
+                       funnels with v1.2.0 running (Reports/Accessibility
+                       Audit/2026-12-28_top20-residual/), more button
+                       colours, light sub-text inside buttons, backgrounds
+                       behind a semi-transparent layer, CF progress bar
+                       names, explain(). Buttons: one whose animation
+                       changes its colour is left alone (a pulse is still
+                       darkened); a button with a CSS transition is judged
+                       on its new colour, not mid-fade; the page is looked
+                       at again 1.5 s and 5 s after load. Keith: "yes,
+                       build a11y-fixes v1.3.0".
 ============================================================================ */
 (function () {
   'use strict';
-  var VERSION = '1.2.0';
+  var VERSION = '1.3.0';
   if (window.__emxA11y || window.EMX_A11Y_OFF) return;
   if (/(^|\.)clickfunnels\.com$/i.test(location.hostname)) return;
 
@@ -94,20 +117,55 @@
     ['28a745', 'light', '1e7e34'],   // 2-step progress tab "Order Confirmation" (green)
     ['e43b2c', 'light', 'b8241a'],   // CF red headline text on white / light grey
     ['e80000', 'ffe300', 'b00000'],  // red text on yellow banners
-    ['0e8dc7', 'light', '0a6a96']    // blue form instruction note
+    ['0e8dc7', 'light', '0a6a96'],   // blue form instruction note
+    // v1.3.0, from the 2026-12-28 top-20 audit (pair: funnels it failed on)
+    ['998800', 'ffe300', '706400'],  // countdown "HOUR / MIN" labels on yellow (14)
+    ['e43b2c', 'ffe300', 'bf2618'],  // "These prices are Only Available Here" red on yellow (12)
+    ['ff0000', 'light', 'e00000'],   // "LIMITED STOCK!" pure red on white (9)
+    ['0075b2', 'e5e5e5', '006ba3'],  // "Once you leave this page" blue on light grey (7)
+    ['474747', 'e43b2c', '313131'],  // large dark grey on red popup headline (7)
+    ['ff0000', 'fdf107', 'd60000'],  // "BEST DEAL!" red on yellow product row (3)
+    ['ff0000', 'fff5a3', 'd60000'],  // "FLASH SALE:" red on pale yellow (3)
+    ['007bff', '2d2d2d', '3697ff'],  // dark-theme 2-step tab "Bonuses" (5)
+    ['28a745', '2d2d2d', '2dba4e'],  // dark-theme 2-step tab "Order Confirmation" (5)
+    ['e31c23', 'fff49e', 'c8161c'],  // Pack Your Box "+ ADD" red on pale yellow (4)
+    ['e21c13', 'light', 'c41810'],   // 1st Hour upsell "ONE-TIME OFFER" red on light grey
+    ['e21c13', '111111', 'ed332a'],  // 1st Hour upsell "LAST CHANCE" red on near-black
+    ['e3161b', 'ffe500', 'c81318'],  // "FREE" red on yellow bar
+    ['94a3b8', 'light', '8294ac']    // grey struck-through price (large text only: 3:1)
   ];
   var GREY_FIX = '666666';           // any mid-grey text on a light neutral background
   /* Background fixes, when the text is white and can't be darkened: [text, background, new background] */
   var BG_RULES = [
     ['ffffff', 'ff0000', 'e00000'],  // "THIS IS OUR BEST & FINAL OFFER" style red banners
-    ['ffffff', '888888', '6b6b6b']   // grey marketing-disclosure footers
+    ['ffffff', '888888', '6b6b6b'],  // grey marketing-disclosure footers
+    // v1.3.0 (each at most 6 points darker)
+    ['ffe300', 'e00000', 'ca0000'],  // "ATTENTION:" yellow on red (5)
+    ['ffe300', 'da1333', 'c6112e'],  // "ATTENTION:" yellow on crimson (5)
+    ['ffe300', 'd70000', 'ca0000'],  // yellow on dark red
+    ['ffe500', 'e3161b', 'c81318'],  // "ATTENTION:" yellow on red bar
+    ['f0c030', 'bf0a30', 'a6092a'],  // "ONLY 297 FREE BOXES REMAIN" gold on red
+    ['f8de09', 'e43b2c', 'e02d1d'],  // large yellow on CF red popup
+    ['ffffff', 'ff1500', 'e91300'],  // "SPECIAL OFFER UNLOCKED" white on orange-red (5)
+    ['ffffff', 'e43b2c', 'e02d1d'],  // white on CF red banner (3)
+    ['ffffff', 'e0313d', 'df2d39'],  // "3 REMAINING TODAY" scarcity chip (3)
+    ['ffffff', '17886f', '16846b'],  // white on teal (5)
+    ['ffffff', 'f33200', 'e02e00'],  // white on orange-red (3)
+    ['ffffff', 'b99a2c', 'ad9029']   // large white on gold (3:1)
   ];
 
   /* Order button reds, when the button text is white: [button background, darker background] (all 4.6:1 with white) */
   var BTN_RULES = [
     ['ff0000', 'eb0000'],  // "Secure your free ..." CTA buttons, VMB / TGB "Go To Step #2"
     ['ff1500', 'e91300'],  // TGB 2-step "Go To Step #2"
-    ['e43b2c', 'd9382a']   // CF's default button red
+    ['e43b2c', 'd9382a'],  // CF's default button red
+    // v1.3.0 (each at most 6 points darker; all 4.5:1 or better with white)
+    ['ff2200', 'e71f00'],  // "ADD THE HATCHET TO MY ORDER" upsell buttons (7)
+    ['0e9300', '0d8900'],  // "YES, ADD THE MINI SPYCAM" green upsell buttons (6)
+    ['0e8dc7', '0c7db0'],  // blue 2-step "Go To Step #2" / "CONTINUE" (4)
+    ['f33200', 'e02e00'],  // orange-red CTA (3)
+    ['17886f', '16846b'],  // teal CTA
+    ['e0313d', 'df2d39']   // red CTA
   ];
   var BTN = 'a.elButton, .elButton, button, [role="button"], input[type="submit"], input[type="button"]';
 
@@ -116,17 +174,22 @@
   function styleOf(el) { return window.getComputedStyle(el); }
 
   // Solid background behind an element, as the page shows it before our own fixes.
+  // A semi-transparent layer (e.g. rgba(255,255,255,0.8)) is blended over the solid colour under it (v1.3.0).
   function bgOf(el) {
+    var layers = [];
     for (var e = el; e && e.nodeType === 1; e = e.parentElement) {
       var orig = e.getAttribute('data-emx-a11y-bgorig');
-      if (orig) return { c: hex(orig), el: e };
       var cs = styleOf(e);
-      if (cs.backgroundImage && cs.backgroundImage !== 'none') return null; // image or gradient: can't judge
-      var c = parse(cs.backgroundColor);
-      if (c && c.a >= 0.99) return { c: c, el: e };
-      if (c && c.a > 0.01) return null;                                    // semi-transparent layer: can't judge
+      if (!orig && cs.backgroundImage && cs.backgroundImage !== 'none') return null; // image or gradient: can't judge
+      var c = orig ? hex(orig) : parse(cs.backgroundColor);
+      if (c && c.a >= 0.99) return { c: blend(layers, c), el: layers.length ? null : e };
+      if (c && c.a > 0.01) layers.push(c);
     }
-    return { c: { r: 255, g: 255, b: 255, a: 1 }, el: null };
+    return { c: blend(layers, { r: 255, g: 255, b: 255, a: 1 }), el: null };
+  }
+  function blend(layers, base) {
+    for (var i = layers.length - 1; i >= 0; i--) base = over(layers[i], base);
+    return base;
   }
   function isLarge(cs) { var px = parseFloat(cs.fontSize) || 16; return px >= 24 || (px >= 18.66 && (parseInt(cs.fontWeight, 10) || 400) >= 700); }
   function ownText(el) {
@@ -154,17 +217,56 @@
   }
 
   /* ---------- contrast ---------- */
+  var WHY = new WeakMap(), WHYB = new WeakMap(); // explain(): the last decision per text element, and per button
+  function why(el, r) { WHY.set(el, r); return r; }
+  function whyB(el, r) { WHYB.set(el, r); return r; }
+  // Light tinted text inside a button that fails on the button's colour (as shown now, after our own button fix): white.
+  function fixButtonText(el, btn) {
+    clearColor(el, 'color', 'data-emx-a11y-c');
+    var bcs = styleOf(btn);
+    if (bcs.backgroundImage && bcs.backgroundImage !== 'none') return why(el, 'button text: button has an image/gradient');
+    if (animated(btn)) return why(el, 'button text: button animates its colour');
+    var bg = parse(bcs.backgroundColor), raw = parse(styleOf(el).color);
+    if (!bg || bg.a < 0.99 || !raw) return why(el, 'button text: no solid button colour');
+    var fg = over(raw, bg), cs = styleOf(el), need = isLarge(cs) ? 3 : 4.5, white = { r: 255, g: 255, b: 255, a: 1 };
+    if (ratio(fg, bg) >= need) return why(el, 'button text: passes');
+    if (near(fg, 'ffffff')) return why(el, 'button text: white text (button colour decides)');
+    if (lum(fg) < 0.45) return why(el, 'button text: not a light tint');
+    if (ratio(white, bg) < need) return why(el, 'button text: white would fail too');
+    setColor(el, 'color', 'data-emx-a11y-c', 'ffffff');
+    return why(el, 'button text: tint -> white');
+  }
+  // An animation that changes the colour, background, filter or opacity would be frozen by our inline !important
+  // colour, so those buttons are left alone. A pulse or nudge (transform only) is fine to recolour.
+  function animated(el) {
+    var cs = styleOf(el);
+    if (!cs.animationName || cs.animationName === 'none') return false;
+    if (!el.getAnimations) return true;
+    try {
+      return el.getAnimations().some(function (a) {
+        if (!a.effect || !a.effect.getKeyframes) return true;
+        return a.effect.getKeyframes().some(function (k) {
+          for (var p in k) if (/^(background|backgroundColor|backgroundImage|color|filter|opacity)$/.test(p)) return true;
+          return false;
+        });
+      });
+    } catch (e) { return true; }
+  }
+
   function fixText(el) {
-    if (el.closest(SKIP) || !visible(el)) return;
+    if (!visible(el)) return why(el, 'not visible');
+    var btn = el.closest(BTN);
+    if (btn && !el.closest('input, select, textarea, option, svg, iframe, [data-emx-banner], [data-emx-a11y-live], [aria-hidden="true"]')) return fixButtonText(el, btn);
+    if (el.closest(SKIP)) return why(el, 'skipped (form control, banner, hidden or button)');
     clearColor(el, 'color', 'data-emx-a11y-c'); // re-judge from the page's own colour (its state may have changed)
     var cs = styleOf(el);
     var bg = bgOf(el);
-    if (!bg) return;
+    if (!bg) return why(el, 'background is an image, gradient or unknown');
     var raw = parse(cs.color);
-    if (!raw) return;
+    if (!raw) return why(el, 'no text colour');
     var fg = over(raw, bg.c);
     var need = isLarge(cs) ? 3 : 4.5;
-    if (ratio(fg, bg.c) >= need) return;
+    if (ratio(fg, bg.c) >= need) return why(el, 'passes');
     var light = lum(bg.c) > 0.8;
     var target = null;
     for (var i = 0; i < FG_RULES.length && !target; i++) {
@@ -172,7 +274,7 @@
       if (near(fg, r[0]) && (r[1] === 'light' ? light : near(bg.c, r[1]))) target = r[2];
     }
     if (!target && neutral(fg) && neutral(bg.c) && light && fg.r >= 0x80 && fg.r <= 0xb8) target = GREY_FIX;
-    if (target && ratio(hex(target), bg.c) >= need) { setColor(el, 'color', 'data-emx-a11y-c', target); return; }
+    if (target && ratio(hex(target), bg.c) >= need) { setColor(el, 'color', 'data-emx-a11y-c', target); return why(el, 'text -> #' + target); }
     // white text that can't be darkened: darken its background instead, if that is safe for the rest of the block
     for (var j = 0; j < BG_RULES.length; j++) {
       var b = BG_RULES[j];
@@ -180,9 +282,10 @@
           !bg.el.closest(SKIP) && ratio(fg, hex(b[2])) >= need && bgSafe(bg.el, bg.c, hex(b[2]))) {
         if (!bg.el.hasAttribute('data-emx-a11y-bgorig')) bg.el.setAttribute('data-emx-a11y-bgorig', toHex(bg.c));
         setColor(bg.el, 'background-color', 'data-emx-a11y-bg', b[2]);
-        return;
+        return why(el, 'background -> #' + b[2]);
       }
     }
+    return why(el, 'fails, no rule for #' + toHex(fg) + ' on #' + toHex(bg.c) + (target ? ' (rule colour would not pass)' : ''));
   }
   // Darkening a background must not make other text in that block fail.
   function bgSafe(box, oldBg, newBg) {
@@ -203,24 +306,37 @@
   }
 
   /* ---------- order buttons ---------- */
+  // A button with a CSS transition shows its old colour for a moment after the page changes it, and a colour
+  // read then is wrong. Transitions are switched off while the button is judged and put back straight after.
   function fixButton(el) {
     if (el.parentElement && el.parentElement.closest(BTN)) return;     // the outer button decides, not its inner span
     if (el.hasAttribute('data-emx-a11y-hov')) return;                  // pointer is on it: the page's hover colour shows
+    var tv = el.style.getPropertyValue('transition'), tp = el.style.getPropertyPriority('transition');
+    el.style.setProperty('transition', 'none', 'important');
+    try { return judgeButton(el); }
+    finally {
+      void styleOf(el).backgroundColor;                                // apply the new colour with no transition
+      if (tv) el.style.setProperty('transition', tv, tp); else el.style.removeProperty('transition');
+    }
+  }
+  function judgeButton(el) {
     clearColor(el, 'background-color', 'data-emx-a11y-btn');           // re-judge from the page's own colour
     el.removeAttribute('data-emx-a11y-bgorig');
-    if (!visible(el) || el.closest('[data-emx-banner], iframe')) return;
+    if (!visible(el) || el.closest('[data-emx-banner], iframe')) return whyB(el, 'button: hidden or in banner');
     var cs = styleOf(el);
-    if (cs.backgroundImage && cs.backgroundImage !== 'none') return;   // gradient or image button: can't judge
+    if (cs.backgroundImage && cs.backgroundImage !== 'none') return whyB(el, 'button: image/gradient');   // can't judge
+    if (animated(el)) return whyB(el, 'button: animates its colour (recolouring would stop it)');
     var bg = parse(cs.backgroundColor), fg = parse(cs.color);
-    if (!bg || bg.a < 0.99 || !fg || !near(over(fg, bg), 'ffffff')) return;
+    if (!bg || bg.a < 0.99 || !fg || !near(over(fg, bg), 'ffffff')) return whyB(el, 'button: not white text on a solid colour');
     for (var i = 0; i < BTN_RULES.length; i++) {
       var r = BTN_RULES[i];
       if (near(bg, r[0]) && ratio(over(fg, bg), bg) < 4.5 && ratio(over(fg, hex(r[1])), hex(r[1])) >= 4.5 && bgSafe(el, bg, hex(r[1]))) {
         el.setAttribute('data-emx-a11y-bgorig', toHex(bg));
         setColor(el, 'background-color', 'data-emx-a11y-btn', r[1]);
-        return;
+        return whyB(el, 'button -> #' + r[1]);
       }
     }
+    return whyB(el, ratio(over(fg, bg), bg) >= 4.5 ? 'button: passes' : 'button: no rule for #' + toHex(bg));
   }
 
   // While the pointer is on a recoloured button, the page's own colour (and its :hover colour, e.g. CF's
@@ -300,6 +416,11 @@
     for (var i = 0; card && i < 5 && !card.querySelector('.pyb-title'); i++) card = card.parentElement;
     var t = card && card.querySelector('.pyb-title');
     if (t) name(btn, 'Add ' + txt(t), 'button');
+  }
+
+  function fixProgress(p) {
+    if (!visible(p) || hasName(p)) return;
+    name(p, txt(p) || 'Progress', 'progressbar');
   }
 
   /* ---------- images and frames ---------- */
@@ -439,6 +560,7 @@
     each(root, 'img', fixImg);
     each(root, 'iframe', fixFrame);
     each(root, 'web-component-embed', fixHiddenFocus);
+    each(root, '[role="progressbar"]', fixProgress);
     each(root, 'a[href]', fixLink);
     each(root, BTN, fixButton);
     if (root.nodeType === 1 && root.matches(BTN)) safe(fixButton, root);
@@ -450,11 +572,18 @@
     return {
       contrastText: q('[data-emx-a11y-c]'), contrastBackground: q('[data-emx-a11y-bg]'), buttonsRecoloured: q('[data-emx-a11y-btn]'), linksUnderlined: q('[data-emx-a11y-u]'),
       selects: q('[data-emx-a11y-n="select"]'), checkboxes: q('[data-emx-a11y-n="checkbox"]'), buttons: q('[data-emx-a11y-n="button"]'),
-      images: q('[data-emx-a11y-n="img"]'), iframes: q('[data-emx-a11y-n="iframe"]'), hiddenFocus: q('[data-emx-a11y-tab]'),
+      images: q('[data-emx-a11y-n="img"]'), iframes: q('[data-emx-a11y-n="iframe"]'), hiddenFocus: q('[data-emx-a11y-tab]'), progressbars: q('[data-emx-a11y-n="progressbar"]'),
       fieldsNamed: q('[data-emx-a11y-n="field"]'), required: q('[data-emx-a11y-req]'), invalid: q('[data-emx-a11y-inv]'), errorsRead: STATE.announced || 0
     };
   }
   STATE.counts = counts;
+  // Why an element was or wasn't fixed (read only; for testing and support). Text: the element holding the text.
+  STATE.explain = function (el) {
+    if (!el || el.nodeType !== 1) return 'not an element';
+    var b = el.closest(BTN);
+    return { text: WHY.get(el) || 'not judged yet (no own text, or not processed)', button: b ? (WHYB.get(b) || 'not judged') : null,
+      color: styleOf(el).color, background: (bgOf(el) || {}).c ? '#' + toHex(bgOf(el).c) : 'unknown' };
+  };
 
   var pending = new Set(), timer = null, OBS = null;
   function schedule(el) {
@@ -486,7 +615,12 @@
       READY = true;   // fields already red when the page loads are marked, not read out
       document.addEventListener('click', function (e) { try { noteTry(e); } catch (x) { STATE.errors++; } }, true);
       document.addEventListener('keydown', function (e) { try { noteTry(e); } catch (x) { STATE.errors++; } }, true);
-      window.addEventListener('load', function () { schedule(document.body); });
+      // Stylesheets and fonts that arrive after load change colours without any DOM change: look again twice.
+      window.addEventListener('load', function () {
+        schedule(document.body);
+        setTimeout(function () { schedule(document.body); }, 1500);
+        setTimeout(function () { schedule(document.body); }, 5000);
+      });
       document.addEventListener('mouseover', function (e) { try { hoverOn(e); } catch (x) { STATE.errors++; } }, true);
       document.addEventListener('mouseout', function (e) { try { hoverOff(e); } catch (x) { STATE.errors++; } }, true);
     } catch (e) { STATE.errors++; }

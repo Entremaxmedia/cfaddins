@@ -172,10 +172,9 @@ Source and tests: acelib `Snippets/Page-Guard/` (`REVISIONS.md`, `Tests/`, 25/25
 ## ♿ Accessibility fixes (A11y Fixes)
 
 **Paste the unversioned `a11y-fixes.js`** (Keith, 2026-12-25). It holds the same code as the current versioned file,
-**`a11y-fixes-v1.2.0.js`** (2026-12-25), so a new version reaches every funnel with no re-pasting. v1.1.0 and v1.0.0
-stay on the CDN. **`a11y-fixes-v1.3.0.js`** (2026-12-28) is on the CDN for testing; `a11y-fixes.js` moves to it in a
-separate PR after Keith's go, because Veteran Mystery Box 13691291 (the one-funnel test) loads `a11y-fixes.js` since
-2026-12-28. The bulk rollout to every funnel waits on Alec and the tech team.
+**`a11y-fixes-v1.3.0.js`** (2026-12-28), so a new version reaches every funnel with no re-pasting. v1.2.0, v1.1.0 and
+v1.0.0 stay on the CDN. Veteran Mystery Box 13691291 (the one-funnel test) loads `a11y-fixes.js` since 2026-12-28. The
+bulk rollout to every funnel waits on Alec and the tech team.
 
 Goes in each funnel's Head Tracking Code,
 below the tracking, banner, cookie clean-up and page guard blocks, and runs on every step. Fixes the shared
@@ -212,7 +211,8 @@ Tested on Veteran Mystery Box (13691291), 34 pages, desktop + mobile. Source, te
 | v1.1.0 | 2026-12-24 | Order buttons on the three button reds darkened just enough to pass 4.5:1 with white text. |
 | v1.2.0 | 2026-12-25 | Placeholder-only order-form fields get a name; CF's red-border errors are read out to screen readers. |
 | unversioned | 2026-12-25 | `a11y-fixes.js` added, same code as v1.2.0. |
-| v1.3.0 | 2026-12-28 | Colour pairs still failing on 3+ of the top-20 funnels (text darkened up to ~12 points of lightness, backgrounds at most 6); more CTA button colours (orange-red, green, blue, teal, red); light sub-text inside a button becomes white when white passes; backgrounds behind a semi-transparent layer judged; CF progress bars named; `__emxA11y.explain(el)`. A button whose animation changes its colour is left alone; a button with a CSS transition is judged on its new colour; the page is checked again 1.5 s and 5 s after load. `a11y-fixes.js` not yet moved to it. |
+| v1.3.0 | 2026-12-28 | Colour pairs still failing on 3+ of the top-20 funnels (text darkened up to ~12 points of lightness, backgrounds at most 6); more CTA button colours (orange-red, green, blue, teal, red); light sub-text inside a button becomes white when white passes; backgrounds behind a semi-transparent layer judged; CF progress bars named; `__emxA11y.explain(el)`. A button whose animation changes its colour is left alone; a button with a CSS transition is judged on its new colour; the page is checked again 1.5 s and 5 s after load. (PR #25) |
+| unversioned | 2026-12-28 | `a11y-fixes.js` moved to the v1.3.0 code. |
 
 ---
 
